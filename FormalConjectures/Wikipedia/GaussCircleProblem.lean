@@ -93,14 +93,16 @@ theorem error_isBigO : ∃ (o : ℝ → ℝ) (_ : Tendsto o atTop (𝓝 0)),
     E =O[atTop] fun r => r ^ (1/2 + o r) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The value of $N(r)$ can be expressed as
-$$
+$
   N(r) = 1 + 4\sum_{i=0}^{\infty}\left(\left\lfloor\frac{r^2}{4i+1}\right\rfloor -
     \left\lfloor\frac{r^2}{4i + 3}\right\rfloor\right).
-$$
+$
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/ChironTheCentaur/rh-lab-gauss-circle-exact/blob/9a3424483d53190e37184032f5195eeed5374d99/GaussCircleExactFC.lean#L30"]
 theorem exact_form_floor (r : ℝ) (hr : 0 ≤ r) :
     N r = 1 + 4 * ∑' (i : ℕ), (⌊r ^ 2 / (4 * i + 1)⌋ - ⌊r ^ 2 / (4 * i + 3)⌋) := by
   sorry
