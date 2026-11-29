@@ -55,16 +55,18 @@ area of the circle; that is $N(r) = \pi r^2 + E(r)$.
 -/
 noncomputable abbrev E (r : ℝ) : ℝ := N r - π * r ^ 2
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Gauss proved that
-$$
+$
   |E(r)|\leq 2\sqrt{2}\pi r,
-$$
+$
 for sufficiently large $r$.
 
 [Ha59]  Hardy, G. H. (1959). _Ramanujan: Twelve Lectures on Subjects Suggested by His Life and Work_(3rd ed.). New York: Chelsea Publishing Company. p. 67
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/ChironTheCentaur/rh-lab-gauss-circle-upper/blob/34eb539cd0125d11ba3a4d3f888d305112676aa4/GaussCircleFC.lean#L36"]
 theorem error_le : ∀ᶠ r in atTop, |E r| ≤ 2 * √2 * π * r := by
   sorry
 
