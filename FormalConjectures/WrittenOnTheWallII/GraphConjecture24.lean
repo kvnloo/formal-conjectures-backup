@@ -38,6 +38,7 @@ namespace WrittenOnTheWallII.GraphConjecture24
 
 open SimpleGraph
 
+set_option linter.style.formal_proof_palomar false in
 /--
 WOWII [Conjecture 24](http://cms.uhd.edu/faculty/delavinae/research/wowII/all.html#conj24)
 (status F, disproved):
@@ -49,7 +50,9 @@ where `b(G)` is the size of a largest induced bipartite subgraph,
 number of the open neighbourhood of `v`, and `dist_even(v)` is the number of
 vertices at even distance from `v`.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/ebdca420098364083e0a09f3ed6dced190d846a5/FormalConjecturesProofs/GraphConjecture24_25FC.lean#L224"]
 theorem conjecture24 :
     ¬ ∀ {α : Type*} [Fintype α] [DecidableEq α] [Nontrivial α],
       ∀ (G : SimpleGraph α) (_ : G.Connected),
