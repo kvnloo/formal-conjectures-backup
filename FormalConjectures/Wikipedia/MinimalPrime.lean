@@ -121,16 +121,22 @@ theorem minimal_primes_finite_in_every_base (b : ℕ) :
     {p : ℕ | IsMinimalPrimeInBase b p}.Finite := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Base-$10$ classification (Shallit 2000): exactly $26$ primes satisfy
 `IsMinimalPrimeInBase 10 p`. -/
-@[category research solved, AMS 11 68]
+@[category research solved, AMS 11 68,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/ebdca420098364083e0a09f3ed6dced190d846a5/FormalConjecturesProofs/MinimalPrimeFC.lean#L898"]
 theorem base_ten_minimal_primes_card :
     {p : ℕ | IsMinimalPrimeInBase 10 p}.ncard = 26 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Explicit base-$10$ minimal prime set (Shallit 2000, `OEIS A071062`): the primes satisfying
 `IsMinimalPrimeInBase 10 p` are precisely the $26$ integers listed below. -/
-@[category research solved, AMS 11 68]
+@[category research solved, AMS 11 68,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/ebdca420098364083e0a09f3ed6dced190d846a5/FormalConjecturesProofs/MinimalPrimeFC.lean#L889"]
 theorem base_ten_minimal_primes_eq :
     {p : ℕ | IsMinimalPrimeInBase 10 p} =
       {2, 3, 5, 7, 11, 19, 41, 61, 89, 409, 449, 499, 881, 991, 6469, 6949, 9001, 9049, 9649,
