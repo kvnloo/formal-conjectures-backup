@@ -34,6 +34,7 @@ open SimpleGraph
 variable {V : Type*} [Fintype V] [DecidableEq V] [Nontrivial V]
 
 
+set_option linter.style.formal_proof_palomar false in
 open scoped Classical in
 /--
 WOWII [Conjecture 5](http://cms.dt.uh.edu/faculty/delavinae/research/wowII/)
@@ -41,7 +42,9 @@ WOWII [Conjecture 5](http://cms.dt.uh.edu/faculty/delavinae/research/wowII/)
 For a simple connected graph `G`, `Ls(G)` is bounded below by the maximal size
 of a sphere of radius `radius(G)` around the centres of `G`.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/1bfd55f67e75628fde710e57ebb115022b9d76b1/FormalConjecturesProofs/GraphConjecture5_17FC.lean#L20"]
 theorem conjecture5 (G : SimpleGraph V) (h_conn : G.Connected) :
     letI centers := { v : V | G.eccent v = G.radius }
     letI r_nat := G.radius.toNat
