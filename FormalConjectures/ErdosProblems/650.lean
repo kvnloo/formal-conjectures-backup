@@ -88,10 +88,13 @@ This was formalized in Lean by van Doorn using Aristotle.
 theorem erdos_650.parts.ii : ¬ ∀ m : ℕ, (f m : ℝ) ≤ Real.sqrt m := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős and Surányi [ErSu59] proved that $f(m)\geq\sqrt{m}$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/8d20d6d434e16c03f8a910529c46506c43ab887b/FormalConjecturesProofs/Erdos650FC.lean#L331"]
 theorem erdos_650.variants.erdos_suranyi (m : ℕ) : Real.sqrt m ≤ (f m : ℝ) := by
   sorry
 
