@@ -100,11 +100,14 @@ theorem pierce_birkhoff_conjecture :
         ∀ x, f x = ⨆ i, ⨅ j, MvPolynomial.eval x (g i j) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The Pierce-Birkhoff conjecture holds for `n = 1`.
 This was proved by Louis Mahé.
 -/
-@[category research solved, AMS 13]
+@[category research solved, AMS 13,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/11f2ae0be268749cbe3ed25b3cd839f442a5101d/FormalConjecturesProofs/PierceBirkhoffDimOneFC.lean#L293"]
 theorem pierce_birkhoff_conjecture_dim_one (f : ℝ → ℝ)
     (hf : IsPiecewisePolynomial f) :
     ∃ (ι κ : Type) (g : ι → κ → Polynomial ℝ), Finite ι ∧ Finite κ ∧
