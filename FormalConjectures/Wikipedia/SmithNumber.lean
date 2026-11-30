@@ -93,10 +93,13 @@ theorem not_isSmithNumber_of_prime (b : ℕ) {p : ℕ} (hp : p.Prime) :
     ¬ IsSmithNumber b p :=
   fun h => h.2.1.2 hp
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **McDaniel's Theorem (1987)**: Infinitely many base-$10$ Smith numbers exist.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/ebdca420098364083e0a09f3ed6dced190d846a5/FormalConjecturesProofs/SmithNumberFC.lean#L342"]
 theorem mcdaniel_infinitely_many_smith_numbers :
     {n : ℕ | IsSmithNumber 10 n}.Infinite := by
   sorry
