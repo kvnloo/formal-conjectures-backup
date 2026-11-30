@@ -33,6 +33,7 @@ open SimpleGraph
 
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
+set_option linter.style.formal_proof_palomar false in
 /--
 WOWII [Conjecture 4](http://cms.dt.uh.edu/faculty/delavinae/research/wowII/)
 
@@ -40,7 +41,9 @@ If `G` is a connected graph then the maximum number of leaves over all spanning
 trees satisfies `Ls(G) ≥ NG(G) - 1` where `NG(G)` is the minimal neighbourhood
 size of a non-edge of `G`.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/ebdca420098364083e0a09f3ed6dced190d846a5/FormalConjecturesProofs/GraphConjecture13_4FC.lean#L439"]
 theorem conjecture4 (G : SimpleGraph α) [DecidableRel G.Adj] [Nontrivial α] (h_conn : G.Connected) :
     NG G - 1 ≤ Ls G := by
   sorry
