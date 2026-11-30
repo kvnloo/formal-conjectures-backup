@@ -91,6 +91,7 @@ theorem cardSet_mono {k n N M : ℕ} (hN : N ∈ cardSet k n) (hNM : N ≤ M) :
 theorem f_le {k n N : ℕ} (h : N ∈ cardSet k n) : f k n ≤ N :=
   Nat.sInf_le h
 
+set_option linter.style.formal_proof_palomar false in
 /--
 For $k \geq 2$ and every $n$ there is an integer $N$ such that any $N$ points in general
 position in $\mathbb{R}^k$ contain $n$ points in convex position. So $f_k(n)$ is well defined.
@@ -99,7 +100,9 @@ This is the higher-dimensional Erdős-Szekeres theorem. For $n \leq k + 1$ one c
 For larger $n$ it follows from Ramsey's theorem, which gives $f_k(n) \leq R_{k+2}(k+3, n)$, see
 [PoZa22, Section 1].
 -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/8ed15e5895a9bba8c74b1fcca424f5f88c84c0d5/FormalConjecturesProofs/Erdos651FC.lean#L563"]
 theorem nonempty_cardSet {k : ℕ} (hk : 2 ≤ k) (n : ℕ) : (cardSet k n).Nonempty := by
   sorry
 
@@ -163,6 +166,7 @@ theorem erdos_651.variants.planar :
     ∃ c > (0 : ℝ), ∀ᶠ n : ℕ in atTop, (1 + c) ^ n < (f 2 n : ℝ) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The function $f_k(n)$ does not increase with the dimension: $f_{k+1}(n) \leq f_k(n)$ for
 $k \geq 2$. Given a set in general position in $\mathbb{R}^{k+1}$ with at least $f_k(n)$ points,
@@ -172,7 +176,9 @@ lift them back. This projection argument is due to Valtr [Va96]; see [PoZa22, Se
 The site states that $f_2(n) > f_3(n) > \cdots$. [PoZa22] gives only the non-strict inequality, so
 we state that. The strict inequalities fail for small $n$: for example $f_2(3) = f_3(3) = 3$.
 -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/8ed15e5895a9bba8c74b1fcca424f5f88c84c0d5/FormalConjecturesProofs/Erdos651FC.lean#L601"]
 theorem erdos_651.variants.antitone {k : ℕ} (hk : 2 ≤ k) (n : ℕ) : f (k + 1) n ≤ f k n := by
   sorry
 
