@@ -32,6 +32,7 @@ open SimpleGraph
 
 variable {α : Type*} [Fintype α] [DecidableEq α] [Nontrivial α]
 
+set_option linter.style.formal_proof_palomar false in
 /--
 WOWII [Conjecture 18](http://cms.dt.uh.edu/faculty/delavinae/research/wowII/)
 
@@ -44,7 +45,9 @@ is the maximum distance between two maximum-degree vertices (DeLaVina's
 `dist_max(M)`). Proven by Benny John (Feb. 2006), generalizing Schindl's proof
 of conjecture 17.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/db5db720dec73a4daf82f98f5d774fcca8f4350c/FormalConjecturesProofs/GraphConjecture18FC.lean#L282"]
 theorem conjecture18 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected) :
     let M : Set α := {v | G.degree v = G.maxDegree}
     (G.indepNum : ℝ) + ⌈Real.sqrt (distMaxSet G M : ℝ)⌉ ≤ b G := by
