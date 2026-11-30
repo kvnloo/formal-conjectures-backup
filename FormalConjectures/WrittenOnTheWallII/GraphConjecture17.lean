@@ -33,6 +33,7 @@ open SimpleGraph
 
 variable {α : Type*} [Fintype α] [DecidableEq α] [Nontrivial α]
 
+set_option linter.style.formal_proof_palomar false in
 /--
 WOWII [Conjecture 17](http://cms.dt.uh.edu/faculty/delavinae/research/wowII/)
 
@@ -40,7 +41,9 @@ For a simple connected graph `G`, the size `b(G)` of a largest induced bipartite
 satisfies `b(G) ≥ α(G) + ⌈diam(G) / 3⌉`, where `α(G)` is the independence number of `G`
 and `diam(G)` is the diameter of `G`.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/1bfd55f67e75628fde710e57ebb115022b9d76b1/FormalConjecturesProofs/GraphConjecture5_17FC.lean#L174"]
 theorem conjecture17 (G : SimpleGraph α) (h : G.Connected) :
     (G.indepNum : ℝ) + ⌈(G.diam : ℝ) / 3⌉ ≤ b G := by
   sorry
