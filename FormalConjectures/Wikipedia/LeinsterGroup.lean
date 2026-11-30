@@ -76,17 +76,21 @@ theorem cyclic_of_perfect_is_leinster (G : Type*) [Group G] [Fintype G]
     IsLeinster G := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 An abelian group is a Leinster group if and only if it is cyclic with order equal
 to a perfect number.
 
 Reference: Leinster, Tom (2001). "Perfect numbers and groups". Theorem 2.1.
 -/
-@[category research solved, AMS 20]
+@[category research solved, AMS 20,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/1bfd55f67e75628fde710e57ebb115022b9d76b1/FormalConjecturesProofs/LeinsterGroupFC.lean#L272"]
 theorem abelian_is_leinster_iff_cyclic_perfect (G : Type*) [CommGroup G] [Fintype G] :
     IsLeinster G ↔ IsCyclic G ∧ Nat.Perfect (Fintype.card G) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Non-abelian Leinster groups exist.
 
@@ -94,12 +98,15 @@ For example, `S₃ × C₅` (order 30) and `A₅ × C₁₅₁₂₈` are Leinst
 
 Reference: Leinster, Tom (2001). "Perfect numbers and groups".
 -/
-@[category research solved, AMS 20]
+@[category research solved, AMS 20,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/1bfd55f67e75628fde710e57ebb115022b9d76b1/FormalConjecturesProofs/LeinsterGroupFC.lean#L492"]
 theorem exists_nonabelian_leinster_group :
     ∃ G : Type, ∃ (_ : Group G) (_ : Fintype G),
       IsLeinster G ∧ ¬ ∀ (a b : G), a * b = b * a := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The dihedral group `DihedralGroup n` (of order `2n`) is a Leinster group if and only if `n` is
 an odd perfect number. This gives a one-to-one correspondence between dihedral Leinster groups
@@ -110,7 +117,9 @@ dihedral Leinster groups.
 
 Reference: Leinster, Tom (2001). "Perfect numbers and groups".
 -/
-@[category research solved, AMS 20]
+@[category research solved, AMS 20,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/1bfd55f67e75628fde710e57ebb115022b9d76b1/FormalConjecturesProofs/LeinsterGroupFC.lean#L751"]
 theorem dihedral_is_leinster_iff_odd_perfect (n : ℕ) [NeZero n] :
     IsLeinster (DihedralGroup n) ↔ Nat.Perfect n ∧ Odd n := by
   sorry
