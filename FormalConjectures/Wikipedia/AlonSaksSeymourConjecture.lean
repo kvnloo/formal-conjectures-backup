@@ -75,6 +75,7 @@ theorem alon_saks_seymour_conjecture : ¬
       G.chromaticNumber ≤ bicliquePartitionNumber G + 1 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **The Graham–Pollak theorem (1971).**
 
@@ -83,7 +84,9 @@ subgraphs, and $n - 1$ suffice: $\operatorname{bp}(K_n) = n - 1$.
 
 *Reference:* [GP71].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/1bfd55f67e75628fde710e57ebb115022b9d76b1/FormalConjecturesProofs/GrahamPollakFC.lean#L132"]
 theorem alon_saks_seymour_conjecture.variants.graham_pollak (n : ℕ) :
     bicliquePartitionNumber (completeGraph (Fin n)) = n - 1 := by
   sorry
