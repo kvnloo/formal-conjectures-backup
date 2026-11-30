@@ -113,6 +113,7 @@ theorem conjecture_1 : ¬ ∀ n : ℕ, 599 < n → 7 < a n := by
   have := h 736 (by norm_num)
   omega
 
+set_option linter.style.formal_proof_palomar false in
 /--
 "By Lagrange's Theorem every number can be written as a sum of four squares. Can the same be
 said of the set of $\{a^2 \mid a \text{ is any integer not equal to } 7\}$? If this could be
@@ -129,7 +130,9 @@ Answered affirmatively by W. Chae, Y.-S. Ji, K. Kim, K. Kim, B.-K. Oh and J. Yoo
 i.e. every positive integer is a sum of at most four squares of nonnegative integers
 different from $7$.
 -/
-@[category research solved, question, AMS 11]
+@[category research solved, question, AMS 11,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/ebdca420098364083e0a09f3ed6dced190d846a5/FormalConjecturesProofs/OeisA241898FC.lean#L487"]
 theorem conjecture_2 :
     ∀ n : ℕ, ∃ a b c d : ℕ,
       a ≠ 7 ∧ b ≠ 7 ∧ c ≠ 7 ∧ d ≠ 7 ∧ a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 = n := by
