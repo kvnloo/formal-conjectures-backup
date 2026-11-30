@@ -77,13 +77,19 @@ theorem upper_trivial {n : ℕ} : max013AffineTranslates n ≤ n ^ 2 := by
 noncomputable def gamma : ℝ :=
   limsup (fun n : ℕ => (max013AffineTranslates n : ℝ) / ((n : ℝ)^2)) atTop
 
+set_option linter.style.formal_proof_palomar false in
 /-- Asymptotic upper bound (1.2) in [Aa19]. Named after Hardy and Littlewood [HaL28]. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/8d20d6d434e16c03f8a910529c46506c43ab887b/FormalConjecturesProofs/Green24FC.lean#L249"]
 theorem upper_HL : gamma ≤ 3/4 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Asymptotic lower bound (1.2) in [Aa19]. Named after Hardy and Littlewood [HaL28]. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/8d20d6d434e16c03f8a910529c46506c43ab887b/FormalConjecturesProofs/Green24FC.lean#L257"]
 theorem lower_HL : gamma ≥ 1/12 := by
   sorry
 
