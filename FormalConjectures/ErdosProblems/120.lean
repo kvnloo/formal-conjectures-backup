@@ -48,10 +48,13 @@ for some $a,b \in \mathbb{R}$ and $a \neq 0$?
 theorem erdos_120 : ∀ A : Set ℝ, A.Infinite → Erdos120For A := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Steinhaus [St20] has proved Erdős 120 to be false whenever $A$ is a finite set.
 -/
-@[category research solved, AMS 5 28]
+@[category research solved, AMS 5 28,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/8ed15e5895a9bba8c74b1fcca424f5f88c84c0d5/FormalConjecturesProofs/Erdos120FC.lean#L15"]
 theorem erdos_120.variants.finite_set {A : Set ℝ} (h : A.Finite) : ¬ Erdos120For A := by
   sorry
 
