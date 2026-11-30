@@ -60,8 +60,11 @@ Furstenberg and Katznelson [FuKa91].
 theorem erdos_185 : (fun n : ℕ => (f3 n : ℝ)) =o[atTop] fun n : ℕ => (3 : ℝ) ^ n := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Moser showed that $f_3(n) \gg \frac{3^n}{\sqrt{n}}$. -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/db5db720dec73a4daf82f98f5d774fcca8f4350c/FormalConjecturesProofs/Erdos185FC.lean#L330"]
 theorem erdos_185.variants.moser :
     (fun n : ℕ => (3 : ℝ) ^ n / √n) =O[atTop] fun n : ℕ => (f3 n : ℝ) := by
   sorry
