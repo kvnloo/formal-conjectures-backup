@@ -63,24 +63,33 @@ theorem erdos_1028 :
       fun n : ℕ => (n : ℝ) ^ (3 / 2 : ℝ) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Erdős [Er63d] proved
 $$\frac{n}{4}\leq H(n) \ll n^{3/2}.$$
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/db5db720dec73a4daf82f98f5d774fcca8f4350c/FormalConjecturesProofs/Erdos1028FC.lean#L1057"]
 theorem erdos_1028.variants.lower_bound :
     ∀ᶠ n : ℕ in atTop, (n : ℝ) / 4 ≤ (H n : ℝ) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Erdős [Er63d] proved
 $$\frac{n}{4}\leq H(n) \ll n^{3/2}.$$
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/db5db720dec73a4daf82f98f5d774fcca8f4350c/FormalConjecturesProofs/Erdos1028FC.lean#L1068"]
 theorem erdos_1028.variants.upper_bound :
     (fun n => (H n : ℝ)) ≪ (fun n : ℕ => (n : ℝ) ^ (3 / 2 : ℝ)) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Erdős and Spencer [ErSp71] proved that $H(n)\gg n^{3/2}$. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/db5db720dec73a4daf82f98f5d774fcca8f4350c/FormalConjecturesProofs/Erdos1028FC.lean#L1075"]
 theorem erdos_1028.variants.erdos_spencer :
     (fun n : ℕ => (n : ℝ) ^ (3 / 2 : ℝ)) ≪ (fun n => (H n : ℝ)) := by
   sorry
