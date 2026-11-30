@@ -65,13 +65,19 @@ theorem erdos_767 :
     ∀ k ≥ 1, ∀ n ≥ 3 * k + 3, g k n = (k + 1) * n - (k + 1) ^ 2 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Czipszer proved that $g_k(n)\leq (k+1)n$. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/8d20d6d434e16c03f8a910529c46506c43ab887b/FormalConjecturesProofs/Erdos767FC.lean#L296"]
 theorem erdos_767.variants.czipszer (k n : ℕ) : g k n ≤ (k + 1) * n := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Pósa proved that $g_1(n)=2n-4$ for $n\geq 4$. -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/8d20d6d434e16c03f8a910529c46506c43ab887b/FormalConjecturesProofs/Erdos767FC.lean#L556"]
 theorem erdos_767.variants.posa (n : ℕ) (hn : 4 ≤ n) : g 1 n = 2 * n - 4 := by
   sorry
 
