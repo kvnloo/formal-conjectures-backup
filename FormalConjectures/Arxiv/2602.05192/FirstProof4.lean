@@ -158,21 +158,27 @@ $$\frac{1}{\Phi_n(p\boxplus_n q)} \ge \frac{1}{\Phi_n(p)}+\frac{1}{\Phi_n(q)}?$$
 theorem four : ∀ (p q : ℝ[X]) (n : ℕ), FourProp p q n := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Is it true that if $p(x)$ and $q(x)$ are monic real-rooted polynomials of
 degree $2$, then
 $$\frac{1}{\Phi_2(p\boxplus_n q)} \ge \frac{1}{\Phi_2(p)}+\frac{1}{\Phi_2(q)}?$$
 -/
-@[category research solved, question, AMS 26]
+@[category research solved, question, AMS 26,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/1bfd55f67e75628fde710e57ebb115022b9d76b1/FormalConjecturesProofs/FirstProof4FC.lean#L158"]
 theorem four_2 : ∀ (p q : ℝ[X]), FourProp p q 2 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Is it true that if $p(x)$ and $q(x)$ are monic real-rooted polynomials of
 degree $3$, then
 $$\frac{1}{\Phi_3(p\boxplus_n q)} \ge \frac{1}{\Phi_3(p)}+\frac{1}{\Phi_3(q)}?$$
 -/
-@[category research solved, question, AMS 26]
+@[category research solved, question, AMS 26,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/1bfd55f67e75628fde710e57ebb115022b9d76b1/FormalConjecturesProofs/FirstProof4FC.lean#L584"]
 theorem four_3 : ∀ (p q : ℝ[X]), FourProp p q 3 := by
   sorry
 
