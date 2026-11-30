@@ -75,20 +75,26 @@ theorem noether_problem : ¬ ∀ (K L ι : Type)
     HasNoetherProperty K L ι := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The Noether problem has a positive solution for groups permuting two indeterminates.
 -/
-@[category research solved, AMS 12 14]
+@[category research solved, AMS 12 14,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/8d20d6d434e16c03f8a910529c46506c43ab887b/FormalConjecturesProofs/NoetherProblemFC.lean#L936"]
 theorem noether_problem.variants.two {K L ι : Type}
     [Field K] [Field L] [Fintype ι] [Algebra K L]
     [IsRationalExtension K L ι] (hι : Fintype.card ι = 2) :
     HasNoetherProperty K L ι := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The Noether problem has a positive solution for groups permuting three indeterminates.
 -/
-@[category research solved, AMS 12 14]
+@[category research solved, AMS 12 14,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/8d20d6d434e16c03f8a910529c46506c43ab887b/FormalConjecturesProofs/NoetherProblemFC.lean#L945"]
 theorem noether_problem.variants.three {K L ι : Type}
     [Field K] [Field L] [Fintype ι] [Algebra K L]
     [IsRationalExtension K L ι] (hι : Fintype.card ι = 3) :
