@@ -75,13 +75,16 @@ theorem burning_number_conjecture {V : Type} [Fintype V] (G : SimpleGraph V)
     burningNumber G ≤ ⌈Real.sqrt (Fintype.card V)⌉₊ := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Paths attain the conjectured bound** (Bonato–Janssen–Roshanbin [BJR16]).
 
 The burning number of the path on `n ≥ 1` vertices is exactly `⌈√n⌉`, so the bound in the
 burning number conjecture cannot be improved.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/1bfd55f67e75628fde710e57ebb115022b9d76b1/FormalConjecturesProofs/BurningNumberFC.lean#L122"]
 theorem burning_number_conjecture.variants.path (n : ℕ) (hn : 1 ≤ n) :
     burningNumber (SimpleGraph.pathGraph n) = ⌈Real.sqrt n⌉₊ := by
   sorry
