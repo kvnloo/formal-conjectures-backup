@@ -94,13 +94,16 @@ theorem linear_arboricity_conjecture.variants.regular {V : Type} [Fintype V] [No
     linearArboricity G = (Δ + 2) / 2 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Cubic graphs have linear arboricity two** (Akiyama–Exoo–Harary [AEH81]).
 
 The edges of every nonempty `3`-regular graph can be partitioned into two linear forests, and one
 linear forest is not enough.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/8ed15e5895a9bba8c74b1fcca424f5f88c84c0d5/FormalConjecturesProofs/LinearArboricityCubicFC.lean#L344"]
 theorem linear_arboricity_conjecture.variants.cubic {V : Type} [Fintype V] [Nonempty V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (hreg : ∀ v, G.degree v = 3) :
     linearArboricity G = 2 := by
