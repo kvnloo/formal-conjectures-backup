@@ -181,17 +181,23 @@ theorem green_100.variants.operator_norm :
     ¬ ∀ (G : Type) [Group G], OperatorNormApprox G := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Every sofic group is hyperlinear [Pe08, Theorem 3.3], a result of Elek and Szabó. The converse is
 not known [Gr24].
 -/
-@[category research solved, AMS 20 46]
+@[category research solved, AMS 20 46,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/8d20d6d434e16c03f8a910529c46506c43ab887b/FormalConjecturesProofs/Green100FC.lean#L97"]
 theorem green_100.variants.sofic_isHyperlinear (G : Type*) [Group G] (hG : IsSofic G) :
     IsHyperlinear G := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Every residually finite group is sofic [Pe08, Example 4.2]. -/
-@[category research solved, AMS 20]
+@[category research solved, AMS 20,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/8d20d6d434e16c03f8a910529c46506c43ab887b/FormalConjecturesProofs/Green100FC.lean#L143"]
 theorem green_100.variants.residuallyFinite_isSofic (G : Type*) [Group G]
     [Group.ResiduallyFinite G] : IsSofic G := by
   sorry
