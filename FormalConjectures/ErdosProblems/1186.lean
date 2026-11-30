@@ -92,20 +92,26 @@ We read "reasonable bounds" as determining the order of magnitude of $\delta_k$ 
 theorem erdos_1186 : δ =Θ[atTop] erdos_1186.answer := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Van der Waerden's theorem implies $\delta_k\gg_k 1$.
 
 For fixed $k$ this says $\delta_k > 0$.
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/1bfd55f67e75628fde710e57ebb115022b9d76b1/FormalConjecturesProofs/Erdos1186FC.lean#L709"]
 theorem erdos_1186.variants.van_der_waerden (k : ℕ) (hk : 2 ≤ k) : 0 < δ k := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The probabilistic method implies
 $$\delta_k \leq \frac{1}{(k-1)2^{k}}.$$
 -/
-@[category research solved, AMS 5 11]
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/1bfd55f67e75628fde710e57ebb115022b9d76b1/FormalConjecturesProofs/Erdos1186FC.lean#L310"]
 theorem erdos_1186.variants.probabilistic (k : ℕ) (hk : 2 ≤ k) :
     δ k ≤ 1 / (((k : ℝ) - 1) * 2 ^ k) := by
   sorry
