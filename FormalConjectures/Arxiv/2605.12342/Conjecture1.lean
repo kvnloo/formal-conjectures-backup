@@ -122,26 +122,35 @@ theorem conjecture_1.variants.rank_2_2 :
   · simp [gammaSubgroup, signDiffHom, MonoidHom.mem_ker, hs] at hx
   · exact hmem
 
+set_option linter.style.formal_proof_palomar false in
 /--
 It is known that $\Gamma_{3 \oplus 3}$ has rank $3$: it is not $2$-generated.
 -/
-@[category research solved, AMS 20]
+@[category research solved, AMS 20,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/ebdca420098364083e0a09f3ed6dced190d846a5/FormalConjecturesProofs/FernandesRankFC.lean#L273"]
 theorem conjecture_1.variants.rank_3_3 :
     ∀ h₁ h₂ : gammaSubgroup 3 3, Subgroup.closure {h₁, h₂} ≠ ⊤ := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 It is known that $\Gamma_{4 \oplus 3}$ has rank $3$: it is not $2$-generated.
 -/
-@[category research solved, AMS 20]
+@[category research solved, AMS 20,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/ebdca420098364083e0a09f3ed6dced190d846a5/FormalConjecturesProofs/FernandesRankFC.lean#L477"]
 theorem conjecture_1.variants.rank_4_3 :
     ∀ h₁ h₂ : gammaSubgroup 4 3, Subgroup.closure {h₁, h₂} ≠ ⊤ := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 It is known that $\Gamma_{4 \oplus 4}$ has rank $3$: it is not $2$-generated.
 -/
-@[category research solved, AMS 20]
+@[category research solved, AMS 20,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/ebdca420098364083e0a09f3ed6dced190d846a5/FormalConjecturesProofs/FernandesRankFC.lean#L485"]
 theorem conjecture_1.variants.rank_4_4 :
     ∀ h₁ h₂ : gammaSubgroup 4 4, Subgroup.closure {h₁, h₂} ≠ ⊤ := by
   sorry
