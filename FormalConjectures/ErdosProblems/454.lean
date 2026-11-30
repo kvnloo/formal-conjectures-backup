@@ -40,8 +40,11 @@ noncomputable def f (n : ℕ) : ℕ :=
 theorem erdos_454 : limsup (fun n => (f n - 2 * n.nth Prime : ℕ∞)) atTop = ⊤ := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- `limsup (fun n => (f n - 2 * n.nth Prime : ℕ∞)) atTop ≥ 2`, and this is proved in [Po79]. -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/8ed15e5895a9bba8c74b1fcca424f5f88c84c0d5/FormalConjecturesProofs/Erdos454FC.lean#L148"]
 theorem erdos_454.variants.two_le_limsup : 2 ≤ limsup (fun n => (f n - 2 * n.nth Prime : ℕ∞)) atTop := by
   sorry
 
