@@ -96,17 +96,23 @@ theorem erdos_507.upper:
     (α ≪ erdos_507.upper.answer) ∧ (erdos_507.upper.answer =o[atTop] upperBarrier) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 It is trivial that $\alpha(n) \ll 1/n$.
 -/
-@[category research solved, AMS 51]
+@[category research solved, AMS 51,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/8d20d6d434e16c03f8a910529c46506c43ab887b/FormalConjecturesProofs/Erdos507FC.lean#L160"]
 theorem erdos_507.variants.upper_trivial : α ≪ (fun n ↦ 1 / (n : ℝ)) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős observed that $\alpha(n) \gg 1/n^2$.
 -/
-@[category research solved, AMS 51]
+@[category research solved, AMS 51,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/8d20d6d434e16c03f8a910529c46506c43ab887b/FormalConjecturesProofs/Erdos507FC.lean#L311"]
 theorem erdos_507.variants.lower_erdos : α ≫ (fun n ↦ 1 / (n : ℝ) ^ 2) := by
   sorry
 
