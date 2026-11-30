@@ -148,20 +148,26 @@ theorem microscopic_weighting_iff_finite_concentration :
       HasMicroscopicWeighting X ↔ HasFiniteConcentration (distanceMatrix X) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 One direction is known: a microscopic weighting implies finite concentration (Theorem 3.1(3)).
 Together with the conjecture above this leaves the converse, that finite concentration is enough.
 -/
-@[category research solved, AMS 15 51]
+@[category research solved, AMS 15 51,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/ebdca420098364083e0a09f3ed6dced190d846a5/FormalConjecturesProofs/MicroscopicWeightingFC.lean#L200"]
 theorem hasFiniteConcentration_of_hasMicroscopicWeighting
     (h : HasMicroscopicWeighting X) : HasFiniteConcentration (distanceMatrix X) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Theorem 3.8: the conjecture is known when the distance matrix is invertible, and the microscopic
 weighting is then the unique gauging.
 -/
-@[category research solved, AMS 15 51]
+@[category research solved, AMS 15 51,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/ebdca420098364083e0a09f3ed6dced190d846a5/FormalConjecturesProofs/MicroscopicWeightingFC.lean#L245"]
 theorem hasMicroscopicWeighting_iff_of_isUnit (h : IsUnit (distanceMatrix X).det) :
     HasMicroscopicWeighting X ↔ HasFiniteConcentration (distanceMatrix X) := by
   sorry
