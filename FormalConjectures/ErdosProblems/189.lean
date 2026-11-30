@@ -63,8 +63,11 @@ theorem erdos_189 :
       (fun a b c d ↦ dist a b * dist b c) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Graham claims this is "easy to see". -/
-@[category research solved, AMS 5 51]
+@[category research solved, AMS 5 51,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/8ed15e5895a9bba8c74b1fcca424f5f88c84c0d5/FormalConjecturesProofs/Erdos189FC.lean#L61"]
 theorem erdos_189.variants.square :
     ¬ Erdos189For
       (fun a b c d ↦
