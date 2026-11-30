@@ -100,10 +100,10 @@ theorem conjecture4 (n : ℕ) (hn : 1 ≤ n) :
 $\sum_{k=0}^{p-1}(20k+17)a(k) \equiv p(10(-1/p)+7) \pmod{p^2}$ for any odd prime $p$.
 - _Zhi-Wei Sun_, Jul 01 2010
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11]
 theorem conjecture5 (p : ℕ) [hp : Fact p.Prime] (_hp2 : p ≠ 2) :
     (∑ k ∈ Finset.range p, ((20 * (k : ℤ) + 17) * a k)) ≡
       (p : ℤ) * (10 * legendreSym p (-1) + 7) [ZMOD (p : ℤ) ^ 2] := by
-  sorry
+  exact Oeis179524Conj5.conjecture5_proof p _hp2
 
 end OeisA179524
