@@ -91,10 +91,10 @@ theorem conjecture3 (p : ℕ) (hp : p.Prime)
 $\sum_{k=0}^{n-1}(20k+17)a(k) \equiv 0 \pmod n$ for all $n=1,2,3,\dots$.
 - _Zhi-Wei Sun_, Jul 01 2010
 -/
-@[category research open, AMS 11]
+@[category research solved, AMS 11]
 theorem conjecture4 (n : ℕ) (hn : 1 ≤ n) :
     (n : ℤ) ∣ ∑ k ∈ Finset.range n, ((20 * (k : ℤ) + 17) * a k) := by
-  sorry
+  exact Oeis179524Conj4.conjecture4_proof n hn
 
 /--
 $\sum_{k=0}^{p-1}(20k+17)a(k) \equiv p(10(-1/p)+7) \pmod{p^2}$ for any odd prime $p$.
