@@ -70,11 +70,14 @@ theorem erdos_775.variants.spencer :
       (n : ℝ) - Real.logb 2 (n : ℝ) - C ≤ ((SimpleGraph.cliqueSizes G).ncard : ℝ) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 For graphs, Spencer [Sp71] constructed a graph which contains cliques of at least
 $n-\log_2n+O(1)$ different sizes, which Moon and Moser [MoMo65] showed to be best possible.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/db5db720dec73a4daf82f98f5d774fcca8f4350c/FormalConjecturesProofs/Erdos775FC.lean#L59"]
 theorem erdos_775.variants.moon_moser :
     ∃ C : ℝ, ∀ n : ℕ, ∀ G : SimpleGraph (Fin n),
       ((SimpleGraph.cliqueSizes G).ncard : ℝ) ≤ (n : ℝ) - Real.logb 2 (n : ℝ) + C := by
