@@ -39,6 +39,7 @@ namespace WrittenOnTheWallII.GraphConjecture25
 
 open SimpleGraph
 
+set_option linter.style.formal_proof_palomar false in
 /--
 WOWII [Conjecture 25](http://cms.uhd.edu/faculty/delavinae/research/wowII/all.html#conj25)
 (status F, disproved):
@@ -51,7 +52,9 @@ $\operatorname{dist}_{\mathrm{even}}(v)$ counts the vertices at even distance fr
 The nontrivial vertex type excludes graphs with fewer than two vertices.
 The source gives the same counterexample as for Conjecture 24.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/ebdca420098364083e0a09f3ed6dced190d846a5/FormalConjecturesProofs/GraphConjecture24_25FC.lean#L250"]
 theorem conjecture25 :
     ¬ ∀ {α : Type*} [Fintype α] [DecidableEq α] [Nontrivial α],
       ∀ (G : SimpleGraph α) (_ : G.Connected),
