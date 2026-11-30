@@ -66,6 +66,7 @@ theorem petersen_coloring_conjecture :
       ∃ φ : Sym2 V → Sym2 PetersenVertex, IsPetersenColoring G φ := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 **Jaeger's reformulation: normal `5`-edge-colourings.**
 
@@ -75,7 +76,9 @@ graph has a Petersen colouring iff it has a normal `5`-edge-colouring.
 
 *Reference:* [Ja88].
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/ebdca420098364083e0a09f3ed6dced190d846a5/FormalConjecturesProofs/PetersenColoringFC.lean#L180"]
 theorem petersen_coloring_conjecture.variants.normal_five_edge_coloring
     {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
     (hcubic : ∀ v, G.degree v = 3) :
