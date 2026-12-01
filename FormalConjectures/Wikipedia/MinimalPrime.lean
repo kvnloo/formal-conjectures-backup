@@ -126,7 +126,7 @@ set_option linter.style.formal_proof_palomar false in
 `IsMinimalPrimeInBase 10 p`. -/
 @[category research solved, AMS 11 68,
   formal_proof using lean4 at
-    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/ebdca420098364083e0a09f3ed6dced190d846a5/FormalConjecturesProofs/MinimalPrimeFC.lean#L898"]
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/9e2d28442a22bff30bd8d3f55e3c7e4e8efec580/FormalConjecturesProofs/MinimalPrimeFC.lean#L898"]
 theorem base_ten_minimal_primes_card :
     {p : ℕ | IsMinimalPrimeInBase 10 p}.ncard = 26 := by
   sorry
@@ -136,7 +136,7 @@ set_option linter.style.formal_proof_palomar false in
 `IsMinimalPrimeInBase 10 p` are precisely the $26$ integers listed below. -/
 @[category research solved, AMS 11 68,
   formal_proof using lean4 at
-    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/ebdca420098364083e0a09f3ed6dced190d846a5/FormalConjecturesProofs/MinimalPrimeFC.lean#L889"]
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/9e2d28442a22bff30bd8d3f55e3c7e4e8efec580/FormalConjecturesProofs/MinimalPrimeFC.lean#L889"]
 theorem base_ten_minimal_primes_eq :
     {p : ℕ | IsMinimalPrimeInBase 10 p} =
       {2, 3, 5, 7, 11, 19, 41, 61, 89, 409, 449, 499, 881, 991, 6469, 6949, 9001, 9049, 9649,
