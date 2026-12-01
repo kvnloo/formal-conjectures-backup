@@ -53,12 +53,15 @@ theorem erdos_823 : ∀ α : ℝ, 1 ≤ α →
       Tendsto (fun k ↦ (n k : ℝ) / m k) atTop (𝓝 α) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 For every $\alpha\geq 1$ there are sequences of integers $n_k,m_k$ such that $n_k/m_k\to \alpha$
 and $\phi(n_k)=\phi(m_k)$ for all $k\geq 1$. Erdős [Er74b] writes it is 'easy to prove the
 analogous result for $\phi(n)$'.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/c3bd4481fd23e549adf4c854dd89b5eae194c3b1/FormalConjecturesProofs/Erdos823FC.lean#L297"]
 theorem erdos_823.variants.totient : ∀ α : ℝ, 1 ≤ α →
     ∃ n m : ℕ → ℕ, (∀ k, 0 < n k) ∧ (∀ k, 0 < m k) ∧ (∀ k, φ (n k) = φ (m k)) ∧
       Tendsto (fun k ↦ (n k : ℝ) / m k) atTop (𝓝 α) := by
