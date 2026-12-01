@@ -53,13 +53,16 @@ theorem erdos_500 :
     (fun n ↦ Hypergraph.cliqueExtremalNumber n 3 4) = erdos_500.answer := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 A problem of Turán. Turán observed that dividing the vertices into three equal parts
 $X_1,X_2,X_3$, and taking the edges to be those triples that either have exactly one vertex in
 each part or two vertices in $X_i$ and one vertex in $X_{i+1}$ (where $X_4=X_1$) shows that
 $$\mathrm{ex}_3(n,K_4^3)\geq\left(\frac{5}{9}+o(1)\right)\binom{n}{3}.$$
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/dac29bb65486033b6081a6ef2dcd3a900966f577/FormalConjecturesProofs/Erdos500FC.lean#L408"]
 theorem erdos_500.variants.lower_bound (ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ n : ℕ in atTop,
       (5 / 9 - ε) * (n.choose 3 : ℝ) ≤ Hypergraph.cliqueExtremalNumber n 3 4 := by
