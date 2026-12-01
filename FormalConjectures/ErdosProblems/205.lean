@@ -43,6 +43,7 @@ number of prime divisors of `m`, counted with multiplicity, is less than `f m`.
 def IsRepresentable (f : ℕ → ℝ) (n : ℕ) : Prop :=
   ∃ k m : ℕ, n = 2 ^ k + m ∧ (Ω m : ℝ) < f m
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Is it true that all sufficiently large $n$ can be written as $2^k+m$ for some $k\geq 0$, where
 $\Omega(m)<\log\log m$? (Here $\Omega(m)$ is the number of prime divisors of $m$ counted with
@@ -54,11 +55,14 @@ for all $k$ with $2^k<n$, $n-2^k$ has at least
 $$\gg \left(\frac{\log n}{\log\log n}\right)^{1/2}$$
 many prime factors.
 -/
-@[category research solved, question, AMS 11]
+@[category research solved, question, AMS 11,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/dac29bb65486033b6081a6ef2dcd3a900966f577/FormalConjecturesProofs/Erdos205FC.lean#L258"]
 theorem erdos_205.parts.i :
     ¬ ∀ᶠ n : ℕ in atTop, IsRepresentable (fun m => Real.log (Real.log m)) n := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Is it true that all sufficiently large $n$ can be written as $2^k+m$ for some $k\geq 0$, where
 $\Omega(m)<\log\log m$? (Here $\Omega(m)$ is the number of prime divisors of $m$ counted with
@@ -67,12 +71,15 @@ multiplicity.) What about $<\epsilon \log\log m$?
 Barreto and Leeham, using ChatGPT and Aristotle, have proved a negative answer, which was
 quantified by Tao and Alexeev (see the comments).
 -/
-@[category research solved, question, AMS 11]
+@[category research solved, question, AMS 11,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/dac29bb65486033b6081a6ef2dcd3a900966f577/FormalConjecturesProofs/Erdos205FC.lean#L267"]
 theorem erdos_205.parts.ii :
     ¬ ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
       IsRepresentable (fun m => ε * Real.log (Real.log m)) n := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Is it true that all sufficiently large $n$ can be written as $2^k+m$ for some $k\geq 0$, where
 $\Omega(m)<\log\log m$? (Here $\Omega(m)$ is the number of prime divisors of $m$ counted with
@@ -81,7 +88,9 @@ multiplicity.) Or some more slowly growing function?
 Barreto and Leeham, using ChatGPT and Aristotle, have proved a negative answer, which was
 quantified by Tao and Alexeev (see the comments).
 -/
-@[category research solved, question, AMS 11]
+@[category research solved, question, AMS 11,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/dac29bb65486033b6081a6ef2dcd3a900966f577/FormalConjecturesProofs/Erdos205FC.lean#L275"]
 theorem erdos_205.parts.iii :
     ¬ ∃ f : ℕ → ℝ, f =o[atTop] (fun m : ℕ => Real.log (Real.log m)) ∧
       ∀ᶠ n : ℕ in atTop, IsRepresentable f n := by
