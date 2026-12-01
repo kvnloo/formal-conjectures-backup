@@ -67,11 +67,14 @@ theorem erdos_83 (n : ℕ) (F : Finset (Finset (Fin (4 * n)))) (hF : ∀ A ∈ F
     F.card ≤ ((4 * n).choose (2 * n) - (2 * n).choose n ^ 2) / 2 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The bound in [erdős_83](https://www.erdosproblems.com/83) is attained by the family of all
 subsets of $[4n]$ of size $2n$ containing at least $n+1$ elements from $[2n]$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/c3bd4481fd23e549adf4c854dd89b5eae194c3b1/FormalConjecturesProofs/Erdos83FC.lean#L8"]
 theorem erdos_83.variants.extremal (n : ℕ) :
     ∃ F : Finset (Finset (Fin (4 * n))), (∀ A ∈ F, A.card = 2 * n) ∧
       (∀ A ∈ F, ∀ B ∈ F, 2 ≤ (A ∩ B).card) ∧
