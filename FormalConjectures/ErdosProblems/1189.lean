@@ -134,6 +134,7 @@ theorem erdos_1189.parts.iii :
     maxReciprocalSum =Θ[atTop] erdos_1189.parts.iii.answer := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Call a set of distinct integers $1<n_1<\cdots<n_k$ a covering set if there is a choice of
 $a_i\pmod{n_i}$ for $1\leq i\leq k$ such that every integer satisfies at least one of these
@@ -145,11 +146,14 @@ covering set?
 This is the fourth part. Sun [Su07, Theorem 1.4(i) and Corollary 1.3] proved that the answer is
 yes: see `erdos_1189.variants.sun`.
 -/
-@[category research solved, question, AMS 11]
+@[category research solved, question, AMS 11,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/dac29bb65486033b6081a6ef2dcd3a900966f577/FormalConjecturesProofs/Erdos1189FC.lean#L478"]
 theorem erdos_1189.parts.iv :
     {n : ℕ | IsIrreducibleCoveringSet (n.divisors.filter (1 < ·))}.Infinite := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The divisors of $12$ (which are $>1$) are an example of an irreducible covering set. Sun [Su07]
 proved more generally that, for any odd prime $p$, the divisors (which are $>1$) of $2^{p-1}p$
@@ -157,7 +161,9 @@ form an irreducible covering set, settling the final question.
 
 That $n=12$ is an example is already noted in [Er80, p. 95].
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/dac29bb65486033b6081a6ef2dcd3a900966f577/FormalConjecturesProofs/Erdos1189FC.lean#L463"]
 theorem erdos_1189.variants.sun (p : ℕ) (hp : p.Prime) (hodd : Odd p) :
     IsIrreducibleCoveringSet ((2 ^ (p - 1) * p).divisors.filter (1 < ·)) := by
   sorry
