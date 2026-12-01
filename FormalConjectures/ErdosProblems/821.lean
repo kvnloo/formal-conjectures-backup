@@ -61,10 +61,13 @@ theorem erdos_821 :
     ∀ ε > (0 : ℝ), { n : ℕ | (g n : ℝ) > (n : ℝ) ^ (1 - ε) }.Infinite := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Pillai proved that $\limsup g(n)=\infty$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/c3bd4481fd23e549adf4c854dd89b5eae194c3b1/FormalConjecturesProofs/Erdos821FC.lean#L227"]
 theorem erdos_821.variants.pillai :
     atTop.limsup (fun n : ℕ ↦ (g n : EReal)) = ⊤ := by
   sorry
