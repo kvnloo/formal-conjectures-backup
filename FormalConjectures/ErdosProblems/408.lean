@@ -136,6 +136,7 @@ theorem erdos_408.parts.ii :
       {n : ℕ | |(f n : ℝ) / Real.log n - α| < ε}.HasDensity 1 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Pillai [Pi29] proved that, for all $n \geq 2$,
 $$\left\lfloor \frac{\log n - \log 2}{\log 3} \right\rfloor + 1 \leq f(n) \leq
@@ -144,7 +145,9 @@ These are Theorems I and III of [Pi29]; Pillai's function $R(n)$ is the least $r
 $\phi_r(n) = 1$, which is $f(n)$. The lower bound is attained at $n = 2 \cdot 3^k$, and
 $f(2^k) = k$ (`Erdos408.f_two_pow`), so the upper bound cannot be replaced by $f(n) < \log_2 n$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/039df61c4d40b14bf56398ad30811fda28c435e7/FormalConjecturesProofs/Erdos408FC.lean#L315"]
 theorem erdos_408.variants.pillai (n : ℕ) (hn : 2 ≤ n) :
     ⌊(Real.log n - Real.log 2) / Real.log 3⌋₊ + 1 ≤ f n ∧
       f n ≤ ⌊Real.log n / Real.log 2⌋₊ + 1 := by
