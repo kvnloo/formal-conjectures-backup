@@ -56,10 +56,13 @@ theorem erdos_683 :
       (P n k : ℝ) ≥ min (↑(n - k + 1) : ℝ) ((k : ℝ) ^ (1 + c)) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Sylvester and Schur [Er34] proved that $P(n, k) > k$ for $k \le n/2$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/c3bd4481fd23e549adf4c854dd89b5eae194c3b1/FormalConjecturesProofs/Erdos683FC.lean#L705"]
 theorem erdos_683.variant.sylvester_schur :
     ∀ n k : ℕ, 0 < k ∧ k ≤ n / 2 → P n k > k := by
   sorry
