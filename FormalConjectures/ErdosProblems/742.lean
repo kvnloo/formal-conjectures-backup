@@ -99,11 +99,14 @@ theorem complete_bipartite_edge_count (a b : ℕ) :
 
 namespace variants
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Plesník [Pl75] proved the bound $|E(G)| < 3n(n-1)/8$ for any diameter-$2$-critical graph
 on $n$ vertices.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/c3bd4481fd23e549adf4c854dd89b5eae194c3b1/FormalConjecturesProofs/Erdos742FC.lean#L207"]
 theorem plesnik_bound (G : SimpleGraph V) [DecidableRel G.Adj] (hG : IsDiameter2Critical G) :
     (G.edgeFinset.card : ℝ) < 3 * (Fintype.card V : ℝ) * ((Fintype.card V : ℝ) - 1) / 8 := by
   sorry
