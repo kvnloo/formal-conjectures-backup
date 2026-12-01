@@ -82,11 +82,14 @@ theorem erdos_556.variants.luczak_asymptotic_even :
       (multicolourRamsey (cycleGraph n) 3 : ℝ) ≤ (3 + ε) * n := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 For odd $n$ the bound $4n - 3$ is best possible: the $3$-colour Ramsey number is at least
 $4n - 3$, so equality holds whenever the conjectured upper bound does.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/c3bd4481fd23e549adf4c854dd89b5eae194c3b1/FormalConjecturesProofs/Erdos556FC.lean#L191"]
 theorem erdos_556.variants.odd_lower_bound (n : ℕ) (hn : 3 ≤ n) (hodd : Odd n) :
     4 * n - 3 ≤ multicolourRamsey (cycleGraph n) 3 := by
   sorry
