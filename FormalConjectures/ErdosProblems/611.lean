@@ -85,23 +85,29 @@ theorem erdos_611.parts.ii :
       (fun n ↦ (cliqueThreshold c n : ℝ)) =Θ[atTop] erdos_611.parts.ii.answer c := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Bollobás and Erdős proved that if every maximal clique of a graph $G$ on $n$ vertices has at
 least $n + 3 - 2\sqrt{n}$ vertices then $\tau(G) = 1$ (as reported on erdosproblems.com).
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/c3bd4481fd23e549adf4c854dd89b5eae194c3b1/FormalConjecturesProofs/Erdos611FC.lean#L295"]
 theorem erdos_611.variants.bollobas_erdos :
     ∀ n : ℕ, ∀ G : SimpleGraph (Fin n),
       AllMaximalCliquesAtLeast G ((n : ℝ) + 3 - 2 * Real.sqrt (n : ℝ)) →
         G.cliqueTransversalNumber = 1 := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 The threshold $n + 3 - 2\sqrt{n}$ of Bollobás and Erdős is best possible. We formalise this as:
 for every $n = m^2$ with $m \geq 2$ there is a graph on $n$ vertices whose maximal cliques all
 have at least $n + 2 - 2\sqrt{n} = m^2 + 2 - 2m$ vertices and with $\tau(G) \geq 2$.
 -/
-@[category research solved, AMS 5]
+@[category research solved, AMS 5,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/c3bd4481fd23e549adf4c854dd89b5eae194c3b1/FormalConjecturesProofs/Erdos611FC.lean#L442"]
 theorem erdos_611.variants.bollobas_erdos_sharp :
     ∀ m : ℕ, 2 ≤ m → ∃ G : SimpleGraph (Fin (m ^ 2)),
       AllMaximalCliquesAtLeast G ((m : ℝ) ^ 2 + 2 - 2 * (m : ℝ)) ∧
