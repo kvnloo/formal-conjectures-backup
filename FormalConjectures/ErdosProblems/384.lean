@@ -33,6 +33,7 @@ public import FormalConjecturesUtil
 
 namespace Erdos384
 
+set_option linter.style.formal_proof_palomar false in
 /--
 If $1<k<n-1$ then $\binom{n}{k}$ is divisible by a prime $p\leq n/2$ (except
 $\binom{7}{3}=\binom{7}{4}=5\cdot 7$).
@@ -48,7 +49,9 @@ symmetry $\binom{n}{k} = \binom{n}{n-k}$ this is the form above, where $\binom{7
 second exception. The prime bound is $p \leq n/2$ (that is, $2p \leq n$); see
 `erdos_384.variants.strict` for the strict inequality.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/039df61c4d40b14bf56398ad30811fda28c435e7/FormalConjecturesProofs/Erdos384FC.lean#L1025"]
 theorem erdos_384 (n k : ℕ) (hk : 1 < k) (hkn : k < n - 1) (h₃ : (n, k) ≠ (7, 3))
     (h₄ : (n, k) ≠ (7, 4)) :
     ∃ p : ℕ, p.Prime ∧ p ∣ n.choose k ∧ 2 * p ≤ n := by
