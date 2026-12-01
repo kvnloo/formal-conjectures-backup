@@ -83,6 +83,7 @@ theorem erdos_97 :
     ¬ ∀ A : Finset ℝ², A.Nonempty → ConvexIndep A → ¬HasNEquidistantProperty 4 A := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Erdős originally conjectured this (in [Er46b]) with no 3 vertices equidistant,
 but Danzer found a convex polygon on 9 points such that every vertex has three
@@ -92,7 +93,9 @@ Danzer's construction is explained in [Er87b].
 [Er46b] Erdős, P., _On sets of distances of $n$ points_. Amer. Math. Monthly (1946), 248-250.
 [Er87b] Erdős, P., _Some combinatorial and metric problems in geometry_. Intuitive geometry (Siófok, 1985), 167-177.
 -/
-@[category research solved, AMS 52]
+@[category research solved, AMS 52,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/039df61c4d40b14bf56398ad30811fda28c435e7/FormalConjecturesProofs/Erdos97FC.lean#L163"]
 theorem erdos_97.variants.three_equidistant :
     ∃ A : Finset ℝ², A.Nonempty ∧ ConvexIndep A ∧ HasNEquidistantProperty 3 A := by
   let A₁ : ℝ² := !₂[(-√3), -1]
