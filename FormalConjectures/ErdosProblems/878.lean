@@ -84,9 +84,12 @@ theorem erdos_878.parts.ii :
         atTop (𝓝 1) := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /-- Is it true that, for all $x$, $\max_{n\le x}f(n)=\max_{n\le x}F(n)$?
 Barreto noted that this is false at $x=210$. -/
-@[category research solved, question, AMS 11]
+@[category research solved, question, AMS 11,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/039df61c4d40b14bf56398ad30811fda28c435e7/FormalConjecturesProofs/Erdos878FC.lean#L313"]
 theorem erdos_878.parts.iii_all :
     ¬ ∀ x : ℕ, maxUpTo f x = maxUpTo F x := by
   sorry
