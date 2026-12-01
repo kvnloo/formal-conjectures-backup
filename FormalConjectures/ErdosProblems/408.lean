@@ -147,7 +147,7 @@ $f(2^k) = k$ (`Erdos408.f_two_pow`), so the upper bound cannot be replaced by $f
 -/
 @[category research solved, AMS 11,
   formal_proof using lean4 at
-    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/039df61c4d40b14bf56398ad30811fda28c435e7/FormalConjecturesProofs/Erdos408FC.lean#L315"]
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/9e2d28442a22bff30bd8d3f55e3c7e4e8efec580/FormalConjecturesProofs/Erdos408FC.lean#L315"]
 theorem erdos_408.variants.pillai (n : ℕ) (hn : 2 ≤ n) :
     ⌊(Real.log n - Real.log 2) / Real.log 3⌋₊ + 1 ≤ f n ∧
       f n ≤ ⌊Real.log n / Real.log 2⌋₊ + 1 := by
