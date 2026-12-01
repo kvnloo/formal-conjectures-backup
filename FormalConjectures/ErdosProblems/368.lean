@@ -63,12 +63,15 @@ theorem erdos_368.upper_bound :
 theorem erdos_368.variants.tendsto : Tendsto F atTop atTop := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 For every $\delta>0$, there are infinitely many $n$ with $F(n)\leq n^\delta$.
 This follows from Schinzel's [Sc67b] observation that, for infinitely many $n$,
 $F(n)\leq n^{O(1/\log\log\log n)}$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/dac29bb65486033b6081a6ef2dcd3a900966f577/FormalConjecturesProofs/Erdos368FC.lean#L135"]
 theorem erdos_368.variants.subpower :
     ∀ δ : ℝ, 0 < δ → ∃ᶠ n : ℕ in atTop, (F n : ℝ) ≤ (n : ℝ) ^ δ := by
   sorry
