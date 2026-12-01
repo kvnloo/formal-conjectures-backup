@@ -50,11 +50,14 @@ theorem erdos_887.parts.ii : ∃ K, ∀ C > (0 : ℝ), ∀ᶠ n in atTop,
     #{ d ∈ Ioo ⌊√n⌋₊ ⌈√n + C * n^((1 : ℝ) / 4)⌉₊ | d ∣ n } ≤ K := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
 /--
 A question of Erdős and Rosenfeld, who proved that there are infinitely many $n$ with (at least)
 $4$ divisors in $(n^{\frac{1}{2}}, n^{\frac{1}{2}} + cn^{\frac{1}{4}})$.
 -/
-@[category research solved, AMS 11]
+@[category research solved, AMS 11,
+  formal_proof using lean4 at
+    "https://github.com/ChironTheCentaur/formal-conjectures-proofs/blob/dac29bb65486033b6081a6ef2dcd3a900966f577/FormalConjecturesProofs/Erdos887FC.lean#L118"]
 theorem erdos_887.variants.rosenfeld_infinite : ∃ C > (0 : ℝ),
     Infinite {n : ℕ | 4 ≤ #{ d ∈ Ioo ⌊√n⌋₊ ⌈√n + C * n^((1 : ℝ) / 4)⌉₊ | d ∣ n }} := by
   sorry
