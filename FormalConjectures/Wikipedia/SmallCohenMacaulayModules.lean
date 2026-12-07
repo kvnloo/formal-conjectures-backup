@@ -76,6 +76,9 @@ Systems of parameters and Cohen-Macaulay modules are defined in
   [arXiv:2203.10368](https://arxiv.org/abs/2203.10368)
 - [Bh14] B. Bhatt, *On the non-existence of small Cohen-Macaulay algebras*, J. Algebra 411
   (2014), 1-11. [arXiv:1207.5413](https://arxiv.org/abs/1207.5413)
+- [OAI26] OpenAI, *A Complete Local Domain without a Small Cohen–Macaulay Module*. OpenAI Math
+  Release preprint (2026).
+  https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/A-Complete-Local-Domain-Without-a-Small-Cohen-Macaulay-Module-September-23-2026/paper.pdf
 -/
 
 @[expose] public section
@@ -110,12 +113,44 @@ Hochster stated the conjecture for complete local domains [Ho17, Conjecture 2.1]
 are equivalent: for a minimal prime $P$ of $R$ with $\dim R/P = \dim R$, a small Cohen-Macaulay
 module over the complete local domain $R/P$ is one over $R$. In the 2000s Hochster conjectured
 the opposite, that some complete local domain has no small Cohen-Macaulay module
-[Ho17, Conjecture 2.2], so this statement may well be false.
+[Ho17, Conjecture 2.2].
+
+This is false: an internal OpenAI model constructed in September 2026 a three-dimensional
+complete Noetherian normal local domain containing $\mathbb{C}$, with residue field
+$\mathbb{C}$, that has no small Cohen-Macaulay module [OAI26, Theorem 1.1]. This settles
+[Ho17, Conjecture 2.2] and disproves both forms of the conjecture. See
+`exists_isSmallCohenMacaulay.variants.counterexample` and
+`exists_isSmallCohenMacaulay_of_counterexample`.
 -/
-@[category research open, AMS 13]
-theorem exists_isSmallCohenMacaulay [IsAdicComplete (maximalIdeal R) R] :
-    ∃ (M : Type u) (_ : AddCommGroup M) (_ : Module R M), IsSmallCohenMacaulay R M := by
+@[category research solved, AMS 13]
+theorem exists_isSmallCohenMacaulay :
+    ¬ ∀ (R : Type) [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
+      [IsAdicComplete (maximalIdeal R) R],
+      ∃ (M : Type) (_ : AddCommGroup M) (_ : Module R M), IsSmallCohenMacaulay R M := by
   sorry
+
+/--
+The counterexample of [OAI26, Theorem 1.1]: a three-dimensional complete Noetherian normal local
+domain $R$ containing $\mathbb{C}$, with residue field $\mathbb{C}$, such that no nonzero finitely
+generated $R$-module has depth three.
+-/
+@[category research solved, AMS 13]
+theorem exists_isSmallCohenMacaulay.variants.counterexample :
+    ∃ (R : Type) (_ : CommRing R) (_ : IsDomain R) (_ : IsNoetherianRing R) (_ : IsLocalRing R)
+      (_ : IsAdicComplete (maximalIdeal R) R) (_ : IsIntegrallyClosed R) (_ : Algebra ℂ R),
+      ringKrullDim R = 3 ∧ Function.Bijective (algebraMap ℂ (ResidueField R)) ∧
+      ∀ (M : Type) (_ : AddCommGroup M) (_ : Module R M), ¬ IsSmallCohenMacaulay R M := by
+  sorry
+
+/-- The counterexample of [OAI26] refutes `exists_isSmallCohenMacaulay`. -/
+@[category test, AMS 13]
+theorem exists_isSmallCohenMacaulay_of_counterexample
+    (h : type_of% exists_isSmallCohenMacaulay.variants.counterexample) :
+    type_of% exists_isSmallCohenMacaulay := by
+  intro hall
+  obtain ⟨R, _, _, _, _, _, _, _, _, _, hR⟩ := h
+  obtain ⟨M, _, _, hM⟩ := hall R
+  exact hR M _ _ hM
 
 /--
 The conjecture holds in dimension at most $2$. For a complete local domain the integral closure
