@@ -33,49 +33,6 @@ open scoped Topology
 
 namespace Erdos697
 
-set_option linter.style.ams_attribute false in
-set_option linter.style.category_attribute false in
-private theorem hasDensity_of_periodic_count (p : ℕ) (hp : 0 < p) (P : ℕ → Prop)
-    [DecidablePred P]
-    (hP : ∀ n, P (n + p) ↔ P n) :
-    {n | P n}.HasDensity ((Nat.count P p : ℝ) / p) := by
-  classical
-  let count := Nat.count P
-  have step n : count (n + p) = count n + count p := by
-    simp [count, Nat.count_add', hP]
-  have blocks (q r) : count (q * p + r) = q * count p + count r := by
-    induction q with
-    | zero => simp
-    | succ q ih =>
-      rw [Nat.succ_mul, add_right_comm, step, ih, Nat.succ_mul]
-      ac_rfl
-  have decompose (n) : count n = n / p * count p + count (n % p) := by
-    simpa [Nat.div_add_mod, mul_comm] using blocks (n / p) (n % p)
-  have full := (tendsto_nat_floor_mul_div_atTop (a := (p : ℝ)⁻¹) (by positivity)).comp
-    tendsto_natCast_atTop_atTop
-  simp only [Function.comp_def, ← div_eq_inv_mul, Nat.floor_div_eq_div] at full
-  have rest := squeeze_zero (f := fun n => (count (n % p) : ℝ) / n)
-    (fun _ => by positivity) (fun n => by gcongr; exact Nat.count_le P)
-    (tendsto_mod_div_atTop_nhds_zero_nat hp)
-  have card (n) : ({k | P k} ∩ Iio n).ncard = count n := by
-    unfold count
-    rw [Nat.count_eq_card_filter_range, ← ncard_coe_finset]
-    congr 1
-    ext k
-    simp [and_comm]
-  have lim := (full.mul_const (count p : ℝ)).add rest
-  rw [add_zero] at lim
-  have lim' : Tendsto (fun n =>
-      ((n / p : ℕ) : ℝ) / n * (count p : ℝ) + (count (n % p) : ℝ) / n) atTop
-      (𝓝 ((count p : ℝ) / p)) := by
-    simpa [div_eq_inv_mul, mul_comm, mul_left_comm, mul_assoc] using lim
-  rw [HasDensity]
-  refine lim'.congr fun n => ?_
-  simp only [partialDensity, inter_univ, univ_inter, ncard_Iio_nat, card]
-  rw [decompose n]
-  push_cast
-  ring
-
 /-- For each $m$ and $\alpha$, the density of the set of integers which are divisible by
 some $d \equiv 1 \pmod{m}$ with $1 < d < \exp (m ^ \alpha)$ exists. -/
 @[category research solved, AMS 11]
@@ -85,13 +42,12 @@ theorem density_exists (m : ℕ) (α : ℝ) : ∃ δ, HasDensity
   let B := exp ((m : ℝ) ^ α)
   let period := (⌈B⌉₊).factorial
   let P (n : ℕ) := ∃ d : ℕ, d ≡ 1 [MOD m] ∧ (d : ℝ) ∈ Ioo 1 B ∧ d ∣ n
-  refine ⟨(Nat.count P period : ℝ) / period,
-    hasDensity_of_periodic_count period (Nat.factorial_pos _) P fun n => ?_⟩
-  refine exists_congr fun d => and_congr_right fun _ => and_congr_right fun hd => ?_
-  have hdvd : d ∣ (⌈B⌉₊).factorial :=
-    Nat.dvd_factorial (by exact_mod_cast zero_lt_one.trans hd.1)
-      (Nat.lt_ceil.mpr hd.2).le
-  exact (Nat.dvd_add_iff_left hdvd).symm
+  have hperiodic (n : ℕ) : P (n + period) ↔ P n := by
+    refine exists_congr fun d => and_congr_right fun _ => and_congr_right fun hd => ?_
+    have hdvd : d ∣ period := Nat.dvd_factorial
+      (by exact_mod_cast zero_lt_one.trans hd.1) (Nat.lt_ceil.mpr hd.2).le
+    exact (Nat.dvd_add_iff_left hdvd).symm
+  exact ⟨_, Nat.hasDensity_of_periodic (Nat.factorial_pos _) hperiodic⟩
 
 /-- For each $m$ and $\alpha$, $\delta (m, \alpha)$ is the density of the set of integers which are
 divisible by some $d \equiv 1 \pmod{m}$ with $1 < d < exp (m ^ \alpha)$ exists. -/
@@ -114,7 +70,7 @@ theorem erdos_697.variants.delta_lt (m : ℕ) (α : ℝ) (hm : 0 < m) : δ m α 
       (by exact_mod_cast zero_lt_one.trans hd.1) (Nat.lt_ceil.mpr hd.2).le
     exact (Nat.dvd_add_iff_left hdvd).symm
   have hformula : {n | P n}.HasDensity ((Nat.count P period : ℝ) / period) :=
-    hasDensity_of_periodic_count period (Nat.factorial_pos top) P hperiodic
+    Nat.hasDensity_of_periodic (Nat.factorial_pos top) hperiodic
   have hchosen : {n | P n}.HasDensity (δ m α) := by
     simpa only [δ, P, B] using (density_exists m α).choose_spec
   have hδeq : δ m α = (Nat.count P period : ℝ) / period :=
@@ -241,11 +197,11 @@ theorem erdos_697.variants.delta_lt (m : ℕ) (α : ℝ) (hm : 0 < m) : δ m α 
         intro k hk hk'
         positivity
       _ = (harmonic K : ℝ) / m := hsumEq
-  have hBpos : 1 ≤ B := by
+  have hB1 : 1 ≤ B := by
     dsimp [B]
     exact Real.one_le_exp (by positivity)
   have hharm : (harmonic K : ℝ) ≤ 1 + (m : ℝ) ^ α := by
-    simpa [K, B, Real.log_exp] using harmonic_floor_le_one_add_log B hBpos
+    simpa [K, B, Real.log_exp] using harmonic_floor_le_one_add_log B hB1
   have hupper : (harmonic K : ℝ) / m ≤ ((m : ℝ) ^ α + 1) / m := by
     calc
       (harmonic K : ℝ) / m ≤ (1 + (m : ℝ) ^ α) / m :=

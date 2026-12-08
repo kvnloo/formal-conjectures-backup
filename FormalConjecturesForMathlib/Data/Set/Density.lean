@@ -16,6 +16,10 @@ limitations under the License.
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Algebra.Order.Floor.Semifield
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Data.Nat.Count
+public import Mathlib.Order.Interval.Set.Nat
 public import FormalConjecturesForMathlib.Algebra.Order.Group.Pointwise.Interval
 public import FormalConjecturesForMathlib.Data.Set.Interval
 public import FormalConjecturesForMathlib.Order.Interval.Finset.Basic
@@ -228,6 +232,48 @@ lemma hasDensity_zero_of_finite_of_infinite {T A : Set ℕ} (hT : T.Finite) (hA 
 theorem infinite_of_hasDensity_pos {S : Set ℕ} {α : ℝ} (h : S.HasDensity α) (hα : α ≠ 0) :
     S.Infinite :=
   mt hasDensity_zero_of_finite fun h' => hα (tendsto_nhds_unique h h')
+
+/-- A set of natural numbers whose indicator is periodic with period `p` has natural density
+`(Nat.count P p) / p`, where `Nat.count P p` counts the `n < p` with `P n`. -/
+theorem hasDensity_of_periodic {P : ℕ → Prop} [DecidablePred P] {p : ℕ} (hp : 0 < p)
+    (hP : ∀ n, P (n + p) ↔ P n) :
+    {n | P n}.HasDensity ((Nat.count P p : ℝ) / p) := by
+  classical
+  let count := Nat.count P
+  have step n : count (n + p) = count n + count p := by
+    simp [count, Nat.count_add', hP]
+  have blocks (q r) : count (q * p + r) = q * count p + count r := by
+    induction q with
+    | zero => simp
+    | succ q ih =>
+      rw [Nat.succ_mul, add_right_comm, step, ih, Nat.succ_mul]
+      ac_rfl
+  have decompose (n) : count n = n / p * count p + count (n % p) := by
+    simpa [Nat.div_add_mod, mul_comm] using blocks (n / p) (n % p)
+  have full := (tendsto_nat_floor_mul_div_atTop (a := (p : ℝ)⁻¹) (by positivity)).comp
+    tendsto_natCast_atTop_atTop
+  simp only [Function.comp_def, ← div_eq_inv_mul, Nat.floor_div_eq_div] at full
+  have rest := squeeze_zero (f := fun n => (count (n % p) : ℝ) / n)
+    (fun _ => by positivity) (fun n => by gcongr; exact Nat.count_le P)
+    (tendsto_mod_div_atTop_nhds_zero_nat hp)
+  have card (n) : ({k | P k} ∩ Iio n).ncard = count n := by
+    unfold count
+    rw [Nat.count_eq_card_filter_range, ← ncard_coe_finset]
+    congr 1
+    ext k
+    simp [and_comm]
+  have lim := (full.mul_const (count p : ℝ)).add rest
+  rw [add_zero] at lim
+  have lim' : Tendsto (fun n =>
+      ((n / p : ℕ) : ℝ) / n * (count p : ℝ) + (count (n % p) : ℝ) / n) atTop
+      (𝓝 ((count p : ℝ) / p)) := by
+    simpa [div_eq_inv_mul, mul_comm, mul_left_comm, mul_assoc] using lim
+  rw [HasDensity]
+  refine lim'.congr fun n => ?_
+  simp only [partialDensity, inter_univ, univ_inter, ncard_Iio_nat, card]
+  rw [decompose n]
+  push_cast
+  ring
 
 end Nat
 
