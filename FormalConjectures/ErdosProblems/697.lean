@@ -38,7 +38,16 @@ some $d \equiv 1 \pmod{m}$ with $1 < d < \exp (m ^ \alpha)$ exists. -/
 @[category research solved, AMS 11]
 theorem density_exists (m : ℕ) (α : ℝ) : ∃ δ, HasDensity
     {n : ℕ | ∃ d, d ≡ 1 [MOD m] ∧ (d : ℝ) ∈ Set.Ioo 1 (exp (m ^ α)) ∧ d ∣ n} δ := by
-  sorry
+  classical
+  let B := exp ((m : ℝ) ^ α)
+  let period := (⌈B⌉₊).factorial
+  let P (n : ℕ) := ∃ d : ℕ, d ≡ 1 [MOD m] ∧ (d : ℝ) ∈ Ioo 1 B ∧ d ∣ n
+  have hperiodic (n : ℕ) : P (n + period) ↔ P n := by
+    refine exists_congr fun d => and_congr_right fun _ => and_congr_right fun hd => ?_
+    have hdvd : d ∣ period := Nat.dvd_factorial
+      (by exact_mod_cast zero_lt_one.trans hd.1) (Nat.lt_ceil.mpr hd.2).le
+    exact (Nat.dvd_add_iff_left hdvd).symm
+  exact ⟨_, Nat.hasDensity_of_periodic (Nat.factorial_pos _) hperiodic⟩
 
 /-- For each $m$ and $\alpha$, $\delta (m, \alpha)$ is the density of the set of integers which are
 divisible by some $d \equiv 1 \pmod{m}$ with $1 < d < exp (m ^ \alpha)$ exists. -/
@@ -47,7 +56,7 @@ noncomputable def δ (m : ℕ) (α : ℝ) : ℝ := (density_exists m α).choose
 /-- $\delta < \frac{m ^ \alpha + 1}{m}$. This shows that
 $lim_{m\rightarrow\infty} \delta (m, \alpha) = 0$ for $\alpha < 1$.
 At $m = 0$, both sides are 0, so the strict bound requires $m > 0$.
-#TODO: prove this theorem. -/
+-/
 @[category research solved, AMS 11]
 theorem erdos_697.variants.delta_lt (m : ℕ) (α : ℝ) (hm : 0 < m) : δ m α < (m ^ α + 1) / m := by
   sorry
