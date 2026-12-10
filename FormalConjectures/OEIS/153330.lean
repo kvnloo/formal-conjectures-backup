@@ -160,6 +160,21 @@ theorem conjecture2 :
     indices 3 = {4, 5} := by
   sorry
 
+set_option linter.style.formal_proof_palomar false in
+/--
+First three conjuncts of Conjecture 2: $1$, $6$, and $16$ appear only once in the sequence,
+at $n = 1$, $n = 2$, and $n = 8$, respectively.
+
+Formalized in Lean 4 by SatoriYoukai, with AI assistance.
+-/
+@[category research solved, AMS 11, formal_proof using lean4 at
+  "https://github.com/SatoriYoukai/collatz-step-differences-lean4/blob/f27f9407b593ef8f4df5fc7adf839f6a18c18d83/CollatzUnconditional/Conjecture2Conditional.lean#L43-L47"]
+theorem conjecture2.variants.three_of_four :
+    indices 1 = {1} ∧
+    indices 6 = {2} ∧
+    indices 16 = {8} := by
+  sorry
+
 /--
 Conjecture 3 (Ya-Ping Lu, 2024):
 Except 1, 3 and 6, the absolute value of all terms can be written as $5x + 8y$ for $x, y \in \mathbb{N}$.
