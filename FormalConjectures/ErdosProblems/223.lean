@@ -25,6 +25,7 @@ public import FormalConjecturesUtil
 - [erdosproblems.com/223](https://www.erdosproblems.com/223)
 - [Sw07] Swanepoel, K. J., *Unit distances and diameters in Euclidean spaces*.
   [arXiv:0707.0213](https://arxiv.org/html/0707.0213), §1.2 and Corollary 3.
+- [Palomar proof](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000088)
 -/
 
 @[expose] public section
@@ -248,7 +249,8 @@ For $n \geq 3$, the maximum number of diameter pairs among $n$ points in the pla
 is $n$. This result is attributed to Erdős in [Sw07, §1.2]. The restriction excludes
 $n = 2$, where there is only one pair.
 -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000088"]
 theorem erdos_223.variants.planar :
     ∀ n : ℕ, 3 ≤ n → extremal 2 n = n := by
   sorry
@@ -259,7 +261,8 @@ $\mathbb{R}^3$ is $2n-2$. This was proved independently by Grünbaum, Heppes, an
 Straszewicz; see [Sw07, §1.2]. The restriction excludes the smaller sets, for
 which the formula exceeds the number of unordered pairs.
 -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000088"]
 theorem erdos_223.variants.spatial :
     ∀ n : ℕ, 4 ≤ n → extremal 3 n = 2 * n - 2 := by
   sorry
@@ -269,7 +272,8 @@ For each fixed $d \geq 4$, writing $p = \lfloor d/2 \rfloor$, the maximum number
 of diameter pairs satisfies $M_d(n) = \frac{p-1}{2p}n^2 + o(n^2)$ as $n \to \infty$.
 Erdős proved this asymptotic formula; see [Sw07, §1.2].
 -/
-@[category research solved, AMS 5 52]
+@[category research solved, AMS 5 52, formal_proof using lean4 at
+  "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000088"]
 theorem erdos_223.variants.asymptotic :
     ∀ d : ℕ, 4 ≤ d →
       Filter.Tendsto (fun n : ℕ => (extremal d n : ℝ) / (n : ℝ) ^ 2)
