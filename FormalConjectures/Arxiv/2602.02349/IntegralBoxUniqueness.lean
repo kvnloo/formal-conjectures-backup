@@ -131,14 +131,45 @@ theorem small_half_surface_areas :
       halfSurfaceArea (n := 2) ![1, 1, 1, 2] = 7 := by
   decide +kernel
 
+set_option linter.style.formal_proof_palomar false in
 /--
 Is the sorted tuple of edge lengths of a minimum-surface integral box unique for every
 positive volume and every dimension at least two? Rotgé and Tenenbaum write:
 "We leave this question open for the time being" after discussing uniqueness of $(P_{n,k})$.
+
+No: in dimension $k = 3$, the nine-prime product
+$$N = 4027 \cdot 6397 \cdot 8101 \cdot 93861839 \cdot 154582871 \cdot 197475821
+  \cdot 1829498161 \cdot 2905031119 \cdot 3678506239$$
+admits two distinct sorted minimum-surface integral boxes
+$(2208912333333881079941, 2289889341160361544563, 2311118723759292762857)$ and
+$(2208700892258189993837, 2291036342632678471331, 2310182802962181785873)$,
+and inductive prime extension lifts non-uniqueness to every dimension $k \ge 3$.
 -/
-@[category research open, question, AMS 11 52]
+@[category research solved, question, AMS 11 52,
+  formal_proof using lean4 at
+    "https://github.com/patators-commits/rotge-tenenbaum-box-nonuniqueness/blob/4a6e5f7b709ade6fd21b72eae194c8f368716088/Solution.lean#L29-L31"]
 theorem minimum_surface_box_unique :
-    ∀ n : ℕ, 1 ≤ n → ∀ k : ℕ, 2 ≤ k → ∃! d : SideTuple n k, IsMinimizer d := by
+    ¬ ∀ n : ℕ, 1 ≤ n → ∀ k : ℕ, 2 ≤ k → ∃! d : SideTuple n k, IsMinimizer d := by
+  sorry
+
+set_option linter.style.formal_proof_palomar false in
+/-- In dimension $k = 2$, the sorted minimum-surface integral rectangle is unique for every
+positive volume $n \ge 1$ (Rotgé and Tenenbaum, Introduction). -/
+@[category research solved, AMS 11 52,
+  formal_proof using lean4 at
+    "https://github.com/patators-commits/rotge-tenenbaum-box-nonuniqueness/blob/4a6e5f7b709ade6fd21b72eae194c8f368716088/Solution.lean#L16-L18"]
+theorem minimum_surface_box_unique.variants.two :
+    ∀ n : ℕ, 1 ≤ n → ∃! d : SideTuple n 2, IsMinimizer d := by
+  sorry
+
+set_option linter.style.formal_proof_palomar false in
+/-- In every dimension $k \ge 3$, there exists a positive volume $n \ge 1$ for which the sorted
+minimum-surface integral box is not unique. -/
+@[category research solved, AMS 11 52,
+  formal_proof using lean4 at
+    "https://github.com/patators-commits/rotge-tenenbaum-box-nonuniqueness/blob/4a6e5f7b709ade6fd21b72eae194c8f368716088/Solution.lean#L33-L35"]
+theorem minimum_surface_box_unique.variants.ge_three :
+    ∀ k : ℕ, 3 ≤ k → ∃ n : ℕ, 1 ≤ n ∧ ¬ ∃! d : SideTuple n k, IsMinimizer d := by
   sorry
 
 end Arxiv.«2602.02349»
